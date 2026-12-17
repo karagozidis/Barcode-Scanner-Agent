@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Barcode Scanner Agent</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Windows Agent</p>
+        <h1>Barcode Scanner</h1>
+      </div>
+      <div class="status-pill" id="statusPill"><span class="dot"></span><span id="statusText">Stopped</span></div>
+    </header>
+
+    <section class="grid">
+      <article class="card settings-card">
+        <div class="card-heading"><div><p class="eyebrow">Configuration</p><h2>Scanner settings</h2></div></div>
+        <form id="settingsForm">
+          <div class="field">
+            <label for="mode">Scanner mode</label>
+            <select id="mode" name="mode">
+              <option value="serial">Serial — USB COM Port</option>
+              <option value="hid">HID — Global keyboard</option>
+              <option value="simulation">Simulation</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="destinationUrl">Destination URL</label>
+            <input id="destinationUrl" name="destinationUrl" type="url" placeholder="https://doyourplan.com/index.php?aadeq=VALUE">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="comPort">COM Port</label>
+              <select id="comPort" name="comPort"><option value="">Select port</option></select>
+            </div>
+            <div class="field">
+              <label for="baudRate">Baud rate</label>
+              <input id="baudRate" name="baudRate" type="number" min="1" step="1">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="prefix">Prefix</label><input id="prefix" name="prefix" placeholder="Optional"></div>
+            <div class="field"><label for="suffix">Suffix</label><input id="suffix" name="suffix" placeholder="ENTER"></div>
+          </div>
+          <label class="check"><input id="suppressHidTyping" name="suppressHidTyping" type="checkbox"><span>Request HID typing suppression</span></label>
+          <button class="primary wide" type="submit">Save settings</button>
+        </form>
+      </article>
+
+      <div class="right-column">
+        <article class="card scan-card">
+          <p class="eyebrow">Latest scan</p>
+          <div class="barcode-value" id="latestBarcode">No barcode yet</div>
+          <p class="scan-meta" id="scanMeta">Waiting for a scan</p>
+          <div class="simulate-row">
+            <input id="barcodeInput" type="text" placeholder="Enter barcode manually">
+            <button class="primary" id="simulateButton" type="button">Simulate Scan</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-heading history-heading"><div><p class="eyebrow">Activity</p><h2>Scan history</h2></div><span id="historyCount" class="count">0</span></div>
+          <div id="history" class="history"><p class="empty">No scans recorded</p></div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="controls">
+      <div><span class="agent-label">Agent status</span><strong id="connectionText">Stopped</strong></div>
+      <div class="actions">
+        <button class="secondary" id="stopButton" type="button">Stop Scanner</button>
+        <button class="primary" id="startButton" type="button">Start Scanner</button>
+      </div>
+    </footer>
+  </main>
+  <div id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

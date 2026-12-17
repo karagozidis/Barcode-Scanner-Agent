@@ -1,0 +1,9 @@
+{
+  "mode": "simulation",
+  "destinationUrl": "https://doyourplan.com/index.php?aadeq=VALUE",
+  "comPort": "",
+  "baudRate": 9600,
+  "prefix": "",
+  "suffix": "ENTER",
+  "suppressHidTyping": false
+}
